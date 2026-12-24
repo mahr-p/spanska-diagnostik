@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostiskt test i spanska</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-badge">ES</span>
+        <div>
+          <h1>Diagnostiskt test i spanska</h1>
+          <p class="subtitle">Kort nivåtest inför ett kommande övningsspel</p>
+        </div>
+      </div>
+      <div id="progress-wrapper" class="progress-wrapper hidden" aria-live="polite">
+        <div class="progress-meta">
+          <span id="section-label">Del 1 av 5</span>
+          <span id="question-counter">Fråga 1 av 22</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main" class="card">
+      <!-- Intro -->
+      <section id="view-intro" class="view">
+        <p class="eyebrow">Ca 5–8 minuter · 22 korta frågor</p>
+        <h2>Hej! Kul att du vill testa dina kunskaper.</h2>
+        <p class="lead">
+          Det här testet används inte för att sätta betyg, utan för att anpassa övningar och
+          svårighetsgrad i ett spanskt övningsspel. Det går från helt nybörjare till vardagligt självgående.
+        </p>
+
+        <ul class="intro-list">
+          <li><strong>5 delar:</strong> Basglosor, verb &amp; tempus, klassiska snubbeltrådar, läsförståelse och en snabb självskattning.</li>
+          <li><strong>Gissa inte!</strong> Välj hellre <em>"Vet ej"</em> om du är osäker – då blir anpassningen mycket träffsäkrare.</li>
+          <li><strong>Ingen inloggning:</strong> Ditt resultat visas direkt i slutet med en knapp för att kopiera texten och skicka tillbaka.</li>
+        </ul>
+
+        <div class="field-group">
+          <label for="player-name">Ditt namn eller alias (valfritt)</label>
+          <input id="player-name" type="text" placeholder="t.ex. Person A eller Anna" autocomplete="off" />
+        </div>
+
+        <div class="actions">
+          <button id="btn-start" class="btn btn-primary" type="button">Starta testet</button>
+          <button id="btn-resume" class="btn btn-secondary hidden" type="button">Fortsätt där du slutade</button>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section id="view-quiz" class="view hidden">
+        <div class="question-head">
+          <span id="q-category" class="pill">Basglosor</span>
+          <span id="q-level" class="level-tag">A1</span>
+        </div>
+
+        <div id="q-context" class="context-box hidden"></div>
+        <h2 id="q-prompt" class="q-prompt"></h2>
+        <p id="q-hint" class="q-hint hidden"></p>
+
+        <div id="q-options" class="options-grid"></div>
+
+        <div class="quiz-footer">
+          <button id="btn-prev" class="btn btn-ghost" type="button">← Föregående</button>
+          <button id="btn-next" class="btn btn-primary" type="button" disabled>Nästa →</button>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section id="view-results" class="view hidden">
+        <p class="eyebrow">Klart! Tack för hjälpen</p>
+        <h2 id="result-heading">Din nivåprofil</h2>
+        <p id="result-summary-text" class="lead"></p>
+
+        <div id="score-cards" class="score-cards"></div>
+
+        <div class="report-box">
+          <div class="report-header">
+            <h3>Sammanfattning att skicka tillbaka</h3>
+            <button id="btn-copy" class="btn btn-primary btn-sm" type="button">Kopiera resultat</button>
+          </div>
+          <textarea id="report-text" readonly rows="10" aria-label="Kopierbar resultatsammanfattning"></textarea>
+          <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="review-section">
+          <button id="btn-toggle-review" class="btn btn-secondary" type="button">Visa facit &amp; korta förklaringar</button>
+          <div id="review-list" class="review-list hidden"></div>
+        </div>
+
+        <div class="actions results-actions">
+          <button id="btn-restart" class="btn btn-ghost" type="button">Gör om testet</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Sparar dina svar lokalt i webbläsaren medan du gör testet. Ingen data skickas automatiskt.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
