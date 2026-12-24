@@ -190,6 +190,7 @@ h2 {
   font-size: 0.96rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
@@ -298,6 +299,7 @@ h2 {
   color: var(--text);
   font-size: 0.98rem;
   cursor: pointer;
+  touch-action: manipulation;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 

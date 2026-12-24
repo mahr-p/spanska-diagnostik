@@ -171,8 +171,7 @@
       id: "r2",
       section: "reading",
       level: "A2",
-      context: "– ¿Te apetece tomar un café?
-– Sí, pero primero tengo que terminar este correo. ¿Nos vemos en diez minutos?",
+      context: "– ¿Te apetece tomar un café?\n– Sí, pero primero tengo que terminar este correo. ¿Nos vemos en diez minutos?",
       prompt: "Vad svarar den andra personen?",
       options: [
         "Nej, jag dricker inte kaffe.",
@@ -593,10 +592,14 @@
       await navigator.clipboard.writeText(text);
       els.copyFeedback.textContent = "Kopierat! Nu kan du klistra in och skicka resultatet.";
     } catch (_) {
+      els.reportText.focus();
       els.reportText.select();
+      els.reportText.setSelectionRange(0, text.length);
       try {
-        document.execCommand("copy");
-        els.copyFeedback.textContent = "Kopierat! Nu kan du klistra in och skicka resultatet.";
+        const ok = document.execCommand("copy");
+        els.copyFeedback.textContent = ok
+          ? "Kopierat! Nu kan du klistra in och skicka resultatet."
+          : "Markera texten ovan och kopiera manuellt.";
       } catch (__) {
         els.copyFeedback.textContent = "Markera texten ovan och kopiera manuellt.";
       }
@@ -621,8 +624,17 @@
   // Init
   const saved = loadState();
   if (saved && Object.keys(saved.answers).length > 0) {
-    state = saved;
-    els.playerName.value = state.name || "";
+    state = {
+      name: typeof saved.name === "string" ? saved.name : "",
+      currentIndex:
+        typeof saved.currentIndex === "number" &&
+        saved.currentIndex >= 0 &&
+        saved.currentIndex < QUESTIONS.length
+          ? saved.currentIndex
+          : 0,
+      answers: saved.answers
+    };
+    els.playerName.value = state.name;
     els.btnResume.classList.remove("hidden");
   }
   showView("intro");
